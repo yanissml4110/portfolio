@@ -1,59 +1,63 @@
-// Navigation mobile
-const burger = document.querySelector('.burger');
-const navLinks = document.querySelector('.nav-links');
-
-burger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    burger.classList.toggle('active');
-});
-
-// Fermer le menu mobile
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        burger.classList.remove('active');
-    });
-});
-
-// Navbar shadow on scroll
+// 1. NAVIGATION STICKY
+const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 100) {
-        navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
     } else {
-        navbar.style.boxShadow = 'none';
+        navbar.classList.remove('scrolled');
     }
 });
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+// 2. GESTION DES MODALES (PROJETS)
+const projectCards = document.querySelectorAll('.project-card');
+const closeButtons = document.querySelectorAll('.close-modal');
+
+projectCards.forEach(card => {
+    card.addEventListener('click', () => {
+        const targetId = card.getAttribute('data-target');
+        const modal = document.getElementById(targetId);
+        if (modal) modal.classList.add('active');
     });
 });
 
-// Animation on scroll
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+closeButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.closest('.modal').classList.remove('active');
     });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.project-card, .article-card, .competence-block, .realisation-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
 });
 
-console.log('Portfolio Yanis Nkamen - BTS SIO SLAM chargé avec succès !');
+window.addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal')) {
+        e.target.classList.remove('active');
+    }
+});
+
+// 3. GESTION DES CAROUSELS (COMPÉTENCES & OUTILS)
+function scrollCarousel(type, direction) {
+    const track = document.getElementById(type + '-track');
+    const scrollAmount = 200; // Distance du défilement en pixels
+
+    if (track) {
+        track.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// 4. GESTION DU DROPDOWN DOCUMENTS
+const dropdownBtn = document.querySelector('.dropdown-btn');
+const dropdownContent = document.querySelector('.dropdown-content');
+
+if (dropdownBtn && dropdownContent) {
+    dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownContent.classList.toggle('show');
+    });
+
+    // Fermer le dropdown si on clique ailleurs
+    document.addEventListener('click', () => {
+        dropdownContent.classList.remove('show');
+    });
+}
