@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <circle cx="40" cy="40" r="40" fill="#777bb3"/>
+  <ellipse cx="40" cy="40" rx="28" ry="17" fill="#fff"/>
+  <text x="40" y="46" fill="#777bb3" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">PHP</text>
+</svg>

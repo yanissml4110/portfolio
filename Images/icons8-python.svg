@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <circle cx="40" cy="40" r="40" fill="#3776ab"/>
+  <path fill="#ffd43b" d="M40 17c-12 0-12 5-12 12v5h15v3H22c-7 0-10 5-10 12s4 12 10 12h6v-8c0-6 5-11 11-11h13V29c0-8-5-12-12-12zm-7 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+  <path fill="#ffd43b" d="M40 63c12 0 12-5 12-12v-5H37v-3h21c7 0 10-5 10-12s-4-12-10-12h-6v8c0 6-5 11-11 11H28v13c0 8 5 12 12 12zm7-9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" transform="rotate(180 40 40)"/>
+</svg>
